@@ -23,6 +23,7 @@
       <a href="#pool">The pool</a>
       <a href="#teams">Teams</a>
       <a href="#private">Private servers</a>
+      <a href="#quickstart">Quickstart</a>
       <a href="#faq">FAQ</a>
       <a class="btn btn-small" href="https://github.com/boristsr/buncha.ai">GitHub</a>
     </nav>
@@ -237,7 +238,7 @@ resp = client.chat.completions.create(
         <li>Python, FastAPI, SQLite. One process, one database file.</li>
         <li>Docker Compose, or run it directly with <code>uv</code>.</li>
         <li>Caddy, nginx, or Coolify's Traefik in front for TLS, or let it provision Let's Encrypt itself.</li>
-        <li>Admin panel for keys, servers, and analytics; a REST API so an AI agent can configure the whole thing for you.</li>
+        <li>Admin panel for keys, servers, and analytics; a REST API and MCP server so an AI agent can configure the whole thing for you.</li>
       </ul>
     </div>
     <div>
@@ -249,6 +250,49 @@ resp = client.chat.completions.create(
       </ul>
     </div>
   </div>
+</section>
+
+<section class="wrap section" id="quickstart">
+  <h2>Quickstart</h2>
+  <p class="section-lede">
+    Four steps to a running router. The full guide lives in the
+    <a href="https://github.com/boristsr/buncha.ai/tree/main/docs">docs on GitHub</a>.
+  </p>
+  <ol class="steps">
+    <li>
+      <h3>Run the router</h3>
+      <p>Docker Compose is the recommended path; the main deployment runs under Coolify. Standalone TLS with Let's Encrypt is a compose profile away.</p>
+      <div class="term" role="img" aria-label="Terminal: clone and start with docker compose">
+        <div class="term-bar"><span></span><span></span><span></span></div>
+        <pre><code><span class="c"># clone, then</span>
+git clone https://github.com/boristsr/buncha.ai
+cd buncha.ai
+docker compose up -d</code></pre>
+      </div>
+    </li>
+    <li>
+      <h3>Add your inference servers</h3>
+      <p>Publicly reachable servers: just register their URL. Servers behind NAT or a firewall: the admin panel generates a single Docker command for the tunnel agent, with a per-server revocable token baked in.</p>
+    </li>
+    <li>
+      <h3>Create a key, define a virtual model</h3>
+      <p>Issue an API key, then pool machines under a name like <code>user1/qwen4</code>. Requests go to whichever member of the pool can serve them.</p>
+    </li>
+    <li>
+      <h3>Point your apps at it</h3>
+      <p>Any OpenAI SDK works. One <code>base_url</code>, done.</p>
+      <div class="term" role="img" aria-label="Terminal: OpenAI client pointed at a buncha.ai instance">
+        <div class="term-bar"><span></span><span></span><span></span></div>
+        <pre><code>client = OpenAI(base_url=<span class="s">"https://example.buncha.ai/v1"</span>, api_key=***<span class="s">"bk_..."</span>)</code></pre>
+      </div>
+    </li>
+  </ol>
+  <p class="quickstart-note">
+    <strong>Let your agent do the configuring.</strong> Everything the admin
+    panel does is available over a REST API, and an MCP server is exposed so
+    coding agents and assistants can register servers, mint keys, and wire up
+    virtual models for you.
+  </p>
 </section>
 
 <section class="wrap section" id="faq">
