@@ -282,6 +282,34 @@ h2 {
   margin-bottom: 0;
 }
 
+/* priority mini-list inside feature cards */
+.mini-list {
+  list-style: none;
+  margin: 12px 0 0;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+.mini-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+}
+.pri {
+  display: inline-block;
+  min-width: 58px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+.pri-high { background: rgba(63, 185, 80, 0.15); color: var(--green); border: 1px solid rgba(63, 185, 80, 0.4); }
+.pri-med  { background: rgba(240, 136, 62, 0.15); color: var(--accent); border: 1px solid rgba(240, 136, 62, 0.4); }
+.pri-low  { background: rgba(139, 148, 158, 0.12); color: var(--text-faint); border: 1px solid rgba(139, 148, 158, 0.3); }
+
 /* ---------- lists ---------- */
 
 .plain-list {

@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>buncha.ai — self-hosted AI router</title>
+<title>buncha.ai | self-hosted AI router</title>
 <meta name="description" content="Pool the inference servers you own with friends and colleagues behind one OpenAI-compatible endpoint. Self-hosted, no message contents logged, built for the hardware you already have.">
-<meta property="og:title" content="buncha.ai — self-hosted AI router">
+<meta property="og:title" content="buncha.ai | self-hosted AI router">
 <meta property="og:description" content="One endpoint for every inference server your group owns. Self-hosted, no message contents logged.">
 <meta property="og:type" content="website">
 <link rel="preload" href="assets/fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,8 +35,8 @@
   <p class="kicker">self-hosted &middot; no message contents logged &middot; no telemetry</p>
   <h1>One endpoint for every AI server your group owns.</h1>
   <p class="lede">
-    buncha.ai sits in front of the inference servers you and your friends run —
-    the garage server, the cloud GPU instance, the workstation — and presents
+    buncha.ai sits in front of the inference servers you and your friends run:
+    the garage server, the cloud GPU instance, the gaming rig. It presents
     them as a single OpenAI-compatible API. Point your apps at it once. It
     routes to whatever machine has the model warm, and when everyone's agents
     fire at once, the pool absorbs the burst.
@@ -52,7 +52,7 @@ client = OpenAI(base_url=<span class="s">"https://ai.example.org/v1"</span>, api
 
 <span class="c"># virtual models are prefixed with the owner's username</span>
 resp = client.chat.completions.create(
-    model=<span class="s">"user1/qwen3-32b"</span>,
+    model=<span class="s">"user1/qwen4-32b"</span>,
     messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"hello"</span>}],
 )</code></pre>
   </div>
@@ -61,7 +61,7 @@ resp = client.chat.completions.create(
 <section class="wrap section" id="why">
   <h2>You already own the hardware</h2>
   <p class="section-lede">
-    llama.cpp, Strata, vLLM, LM Studio, oMLX — these engines run genuinely
+    llama.cpp, Strata, vLLM, LM Studio, oMLX: these engines run genuinely
     good models on machines people already have. What they don't do is work
     together. Every engine is its own endpoint, models come and go as boxes
     reboot, and a single-slot server falls apart the moment more than one
@@ -70,8 +70,8 @@ resp = client.chat.completions.create(
   <p>
     buncha.ai is the missing layer. A router, not an inference engine: one
     async Python process and a SQLite file. No cluster, no Kubernetes, no
-    GPU scheduling service. It runs on the same cheap VPS you'd use for
-    anything else, and the engines stay exactly where they are.
+    GPU scheduling service. It runs anywhere you'd run a lightweight Docker
+    container, and the engines stay exactly where they are.
   </p>
 </section>
 
@@ -80,7 +80,7 @@ resp = client.chat.completions.create(
   <p class="section-lede">
     Here's the problem every self-hoster hits. Two agents share one server.
     Each turn, the server re-prefills the whole conversation and often
-    re-loads the model — 30 seconds of setup for 2 seconds of answer.
+    re-loads the model: 30 seconds of setup for 2 seconds of answer.
     Interleave them and the server is 100% busy doing setup.
   </p>
   <p>
@@ -95,9 +95,9 @@ resp = client.chat.completions.create(
       Your browser can't play this video.
     </video>
     <figcaption>
-      Two agents, one server slot. Top: switching every turn — every answer
+      Two agents, one server slot. Top: switching every turn, where every answer
       pays a 30 s prefill. Bottom: cache the conversation, batch the
-      requests — 100 s instead of 320 s, six times the responses in the same
+      requests. 100 s instead of 320 s, six times the responses in the same
       window.
     </figcaption>
   </figure>
@@ -118,7 +118,7 @@ resp = client.chat.completions.create(
     <div class="feature">
       <h3>Measured, not assumed</h3>
       <p>
-        Every server is scored on what it has actually done — how fast it
+        Every server is scored on what it has actually done: how fast it
         generates, how quickly it starts answering, how much headroom it has.
         A machine that handles a burst well earns more traffic because it
         measurably earns it.
@@ -128,26 +128,31 @@ resp = client.chat.completions.create(
       <h3>Virtual models</h3>
       <p>
         Pool several machines under one name, prefixed with the owner's
-        username — <code>user1/qwen3</code> might be three boxes from three
+        username, so <code>user1/qwen4</code> might be three boxes from three
         people, or a group profile like <code>team/fast</code>. Each request
-        goes to whichever member of the pool can serve it. Swap hardware
-        without touching a single client config.
+        goes to whichever member of the pool can serve it. Swap hardware or
+        models without touching a single client config.
       </p>
     </div>
     <div class="feature">
       <h3>Priorities that mean something</h3>
       <p>
         Background jobs and bulk agents get low-priority keys; your chat
-        sessions get high. Under load, your requests go first — and on your
+        sessions get high. Under load, your requests go first, and on your
         own hardware, yours always win. Work already in progress is never
         killed to make room for something newer.
       </p>
+      <ul class="mini-list">
+        <li><span class="pri pri-high">high</span> chat sessions</li>
+        <li><span class="pri pri-med">medium</span> agents</li>
+        <li><span class="pri pri-low">low</span> background tasks &amp; bulk jobs</li>
+      </ul>
     </div>
     <div class="feature">
       <h3>Fails over quietly</h3>
       <p>
         If a server dies before it answers, the request quietly retries on
-        the next machine with the same model — no error reaches your app.
+        the next machine with the same model, and no error reaches your app.
         And long generations stay connected, so a ten-minute reasoning turn
         doesn't get cut off by a proxy's idle timeout.
       </p>
@@ -158,7 +163,7 @@ resp = client.chat.completions.create(
         Follow-up requests go back to the machine that already has your
         conversation loaded, so multi-turn work stays fast. For apps that
         keep state on the server, the router routes follow-ups to exactly the
-        right machine — or says so honestly instead of losing your
+        right machine, or says so honestly instead of losing your
         conversation.
       </p>
     </div>
@@ -174,14 +179,14 @@ resp = client.chat.completions.create(
   </p>
   <ul class="plain-list">
     <li>Your requests get priority on your own hardware, always.</li>
-    <li>You donate idle capacity — when you need your machine back, it's back.</li>
+    <li>You donate idle capacity. When you need your machine back, it's back.</li>
     <li>Sharing is per-server: everyone, specific people, or just you.</li>
     <li>Sensitive work? Generate a privacy-mode key that never leaves your own servers.</li>
     <li>Opt-in leaderboards show who's contributing, if your instance wants that.</li>
   </ul>
   <p>
     Separate accounts keep keys, servers, and analytics apart. Signups are
-    invite-gated — an instance is a private club, not an open relay.
+    invite-gated: an instance is a private club, not an open relay.
   </p>
 </section>
 
@@ -190,14 +195,14 @@ resp = client.chat.completions.create(
   <p class="section-lede">
     The same idea scales up. A studio with a rack of GPUs, a lab with
     departmental servers, a company whose teams each bought their own
-    hardware — buncha.ai turns that sprawl into one endpoint with sane
+    hardware, buncha.ai turns that sprawl into one endpoint with sane
     accounting. Whose machine served which request, what it cost, who gets
     priority when the queue fills: all visible, all configurable per user and
     per key.
   </p>
   <p>
     And it runs entirely inside your network if you'd rather it never touch
-    the internet. A LAN-only instance is a supported deployment — nothing
+    the internet. A LAN-only instance is a supported deployment; nothing
     requires a public address. Going public is also supported and unlocks the
     sharing features: friends and colleagues connecting their rigs from
     anywhere, tunnel agents dialing home, and leaderboards if your group
@@ -209,7 +214,7 @@ resp = client.chat.completions.create(
   <h2>Gaming rigs behind NAT join in seconds</h2>
   <p class="section-lede">
     Most self-hosted boxes live behind a home firewall, and the usual
-    answers — port forwarding, VPNs, tunnel services — are all annoying or
+    answers (port forwarding, VPNs, tunnel services) are all annoying or
     insecure. buncha.ai ships a tiny tunnel agent:
   </p>
   <ul class="plain-list">
@@ -219,7 +224,7 @@ resp = client.chat.completions.create(
     <li>Per-server tokens, revocable instantly. Server reboots are just reconnects.</li>
   </ul>
   <p>
-    Publicly reachable servers skip the agent entirely — a VPS, or a machine
+    Publicly reachable servers skip the agent entirely: a VPS, or a machine
     on the same LAN as the router. The router dials those directly.
   </p>
 </section>
@@ -231,13 +236,13 @@ resp = client.chat.completions.create(
       <ul class="plain-list">
         <li>Python, FastAPI, SQLite. One process, one database file.</li>
         <li>Docker Compose, or run it directly with <code>uv</code>.</li>
-        <li>Caddy, nginx, or Coolify's Traefik in front for TLS — or let it provision Let's Encrypt itself.</li>
+        <li>Caddy, nginx, or Coolify's Traefik in front for TLS, or let it provision Let's Encrypt itself.</li>
         <li>Admin panel for keys, servers, and analytics; a REST API so an AI agent can configure the whole thing for you.</li>
       </ul>
     </div>
     <div>
       <ul class="plain-list">
-        <li>No message contents are ever logged — not prompts, not responses. No telemetry, ever. Usage analytics (request counts, tokens, timings) are kept so the instance owner can see what the pool is doing.</li>
+        <li>No message contents are ever logged: not prompts, not responses. No telemetry, ever. Usage analytics (request counts, tokens, timings) are kept so the instance owner can see what the pool is doing.</li>
         <li>Works with anything OpenAI-compatible; I've tested it against DeepSeek as an upstream provider.</li>
         <li>Experimental Anthropic-compatible API (not thoroughly tested yet).</li>
         <li>Developed in Australia, in public, on GitHub.</li>
@@ -251,11 +256,11 @@ resp = client.chat.completions.create(
   <details>
     <summary>Is this secure?</summary>
     <p>
-      Yes. No message contents are logged — not prompts, not responses — and
+      Yes. No message contents are logged (not prompts, not responses), and
       no telemetry is sent. The instance keeps usage analytics (counts,
       tokens, timings) so the owner can see what the pool is doing. It's
       entirely self-hosted, and the default public deployment puts Caddy in
-      front for SSL, with tunnel agents connecting out over the same TLS — so
+      front for SSL, with tunnel agents connecting out over the same TLS, so
       private servers don't need open firewall ports or a VPN.
     </p>
   </details>
@@ -273,7 +278,7 @@ resp = client.chat.completions.create(
     <p>
       You can. I've tested connecting to DeepSeek as a provider, and it
       should work with any OpenAI- or Anthropic-compatible provider. A cloud
-      endpoint is just another server in the pool — though do check the
+      endpoint is just another server in the pool, though do check the
       pricing before letting friends burst onto it.
     </p>
   </details>
@@ -298,8 +303,17 @@ resp = client.chat.completions.create(
     <p>
       Search the <a href="https://github.com/boristsr/buncha.ai/issues">GitHub
       issues</a> for similar problems. If you can't find anything, open an
-      issue — the router speaks the OpenAI error format, so the error your
+      issue. The router speaks the OpenAI error format, so the error your
       app shows is usually the real story.
+    </p>
+  </details>
+  <details>
+    <summary>How can I contribute?</summary>
+    <p>
+      Spread the word! Share your AI! Let's make self-hosted AI an obvious
+      choice! To financially contribute, I'm looking at setting up GitHub
+      sponsors or similar. Hardware contributions and cloud credits are
+      welcome too.
     </p>
   </details>
 </section>
@@ -308,13 +322,12 @@ resp = client.chat.completions.create(
   <h2>Share your AI.</h2>
   <p>Self-hosted inference is good enough now. The only thing missing was a way to use it all together.</p>
   <a class="btn btn-primary" href="https://github.com/boristsr/buncha.ai">github.com/boristsr/buncha.ai</a>
-  <p class="cta-note">Spread the word. For money I'm looking at GitHub sponsors; hardware and cloud credits are welcome too.</p>
 </section>
 
 </main>
 
 <footer class="wrap footer">
-  <p>buncha.ai — developed in Australia. <a href="https://github.com/boristsr/buncha.ai">Source on GitHub</a>. Type: <a href="https://allo.joshpuckett.me/">Allo</a>.</p>
+  <p>buncha.ai, developed in Australia. <a href="https://github.com/boristsr/buncha.ai">Source on GitHub</a>. Type: <a href="https://allo.joshpuckett.me/">Allo</a>.</p>
 </footer>
 
 <script src="site.js"></script>
