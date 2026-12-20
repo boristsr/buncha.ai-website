@@ -307,6 +307,13 @@ docker compose up -d</code></pre>
       front for SSL, with tunnel agents connecting out over the same TLS, so
       private servers don't need open firewall ports or a VPN.
     </p>
+    <p class="trust-note">
+      One honest caveat: a shared pool is only as secure as the people you
+      share it with. A server owner could in principle see requests routed to
+      their own engine. That's why sharing is always opt-in and scoped, and
+      why you're never forced to share: you can keep your requests on
+      hardware you own, so sensitive work stays on machines you control.
+    </p>
   </details>
   <details>
     <summary>Do I need a VPN?</summary>
