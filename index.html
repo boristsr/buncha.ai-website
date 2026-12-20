@@ -225,7 +225,7 @@ resp = client.chat.completions.create(
     <li>Per-server tokens, revocable instantly. Server reboots are just reconnects.</li>
   </ul>
   <p>
-    Publicly reachable servers skip the tunnel agent entirely: a VPS, or a machine
+    Directly reachable servers skip the tunnel agent entirely: a VPS, or a machine
     on the same LAN as the router. The router dials those directly.
   </p>
 </section>
@@ -272,7 +272,7 @@ docker compose up -d</code></pre>
     </li>
     <li>
       <h3>Add your inference servers</h3>
-      <p>Publicly reachable servers: just register their URL. Servers behind NAT or a firewall: the admin panel generates a single Docker command for the tunnel agent, with a per-server revocable token baked in.</p>
+      <p>Directly reachable servers (a VPS, or a machine on the router's LAN): just register their URL. Servers behind NAT or a firewall: the admin panel generates a single Docker command for the tunnel agent, with a per-server revocable token baked in.</p>
     </li>
     <li>
       <h3>Create a key, define a virtual model</h3>
