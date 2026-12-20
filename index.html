@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>buncha.ai — self-hosted AI router</title>
+<meta name="description" content="Pool the inference servers you own with friends and colleagues behind one OpenAI-compatible endpoint. Self-hosted, no telemetry, built for the hardware you already have.">
+<meta property="og:title" content="buncha.ai — self-hosted AI router">
+<meta property="og:description" content="One endpoint for every inference server your group owns. Self-hosted, no telemetry.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#">buncha<span class="tld">.ai</span></a>
+    <nav class="nav-links">
+      <a href="#why">Why</a>
+      <a href="#agents">Agents</a>
+      <a href="#pool">The pool</a>
+      <a href="#private">Private servers</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-small" href="https://github.com/boristsr/buncha.ai">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero wrap">
+  <p class="kicker">self-hosted &middot; no telemetry &middot; nothing logged</p>
+  <h1>One endpoint for every AI server your group owns.</h1>
+  <p class="lede">
+    buncha.ai sits in front of the inference servers you and your friends run —
+    the gaming rig, the workstation, the little VPS — and presents them as a
+    single OpenAI-compatible API. Point your apps at it once. It routes to
+    whatever machine has the model warm, and when everyone's agents fire at
+    once, the pool absorbs the burst.
+  </p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="https://github.com/boristsr/buncha.ai">Read the code</a>
+    <a class="btn" href="#faq">How it works</a>
+  </div>
+  <div class="term" role="img" aria-label="Terminal example: pointing an OpenAI client at a buncha.ai instance">
+    <div class="term-bar"><span></span><span></span><span></span></div>
+    <pre><code><span class="c"># any OpenAI SDK works</span>
+client = OpenAI(base_url=<span class="s">"https://ai.example.org/v1"</span>, api_key=***<span class="s">"bk_..."</span>)
+
+<span class="c"># 'qwen3' is a virtual model: several machines, one name</span>
+resp = client.chat.completions.create(
+    model=<span class="s">"qwen3"</span>,
+    messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"hello"</span>}],
+)</code></pre>
+  </div>
+</section>
+
+<section class="wrap section" id="why">
+  <h2>You already own the hardware</h2>
+  <p class="section-lede">
+    llama.cpp, Strata, vLLM, LM Studio, oMLX — these engines run genuinely
+    good models on machines people already have. What they don't do is work
+    together. Every engine is its own endpoint, models come and go as boxes
+    reboot, and a single-slot server falls apart the moment more than one
+    agent wants it.
+  </p>
+  <p>
+    buncha.ai is the missing layer. A router, not an inference engine: one
+    async Python process and a SQLite file. No cluster, no Kubernetes, no
+    GPU scheduling service. It runs on the same cheap VPS you'd use for
+    anything else, and the engines stay exactly where they are.
+  </p>
+</section>
+
+<section class="wrap section" id="agents">
+  <h2>Agents don't mix well with one-slot servers</h2>
+  <p class="section-lede">
+    Here's the problem every self-hoster hits. Two agents share one server.
+    Each turn, the server re-prefills the whole conversation and often
+    re-loads the model — 30 seconds of setup for 2 seconds of answer.
+    Interleave them and the server is 100% busy doing setup.
+  </p>
+  <p>
+    buncha.ai holds each conversation on the machine that already has it
+    warm, batches requests for the same model, and pins follow-ups to the
+    server holding their KV cache. Same hardware, same window, several times
+    the responses:
+  </p>
+  <figure class="video-figure">
+    <video controls preload="metadata" poster="assets/poster-thrashing.png" width="1280" height="720">
+      <source src="assets/llm-switching.mp4" type="video/mp4">
+      Your browser can't play this video.
+    </video>
+    <figcaption>
+      Two agents, one server slot. Top: switching every turn — every answer
+      pays a 30 s prefill. Bottom: cache the conversation, batch the
+      requests — 100 s instead of 320 s, six times the responses in the same
+      window.
+    </figcaption>
+  </figure>
+</section>
+
+<section class="wrap section" id="pool">
+  <h2>Routing that knows your fleet</h2>
+  <div class="features">
+    <div class="feature">
+      <h3>Warm beats cold</h3>
+      <p>
+        Engines unload idle models, and reloading a big one can take over a
+        minute. The router knows which models are actually loaded and prefers
+        a warm machine; when only a cold one exists it tells your app to wait
+        a moment instead of letting it hang or time out.
+      </p>
+    </div>
+    <div class="feature">
+      <h3>Measured, not assumed</h3>
+      <p>
+        Every server is scored on what it has actually done — how fast it
+        generates, how quickly it starts answering, how much headroom it has.
+        A machine that handles a burst well earns more traffic because it
+        measurably earns it.
+      </p>
+    </div>
+    <div class="feature">
+      <h3>Virtual models</h3>
+      <p>
+        Pool several machines under one name — <code>any</code>,
+        <code>best</code>, <code>fastest</code>, or your own profiles — and
+        each request goes to whichever member of the pool can serve it. Swap
+        hardware without touching a single client config.
+      </p>
+    </div>
+    <div class="feature">
+      <h3>Priorities that mean something</h3>
+      <p>
+        Background jobs and bulk agents get low-priority keys; your chat
+        sessions get high. Under load, your requests go first — and on your
+        own hardware, yours always win. Work already in progress is never
+        killed to make room for something newer.
+      </p>
+    </div>
+    <div class="feature">
+      <h3>Fails over quietly</h3>
+      <p>
+        If a server dies before it answers, the request quietly retries on
+        the next machine with the same model — no error reaches your app.
+        And long generations stay connected, so a ten-minute reasoning turn
+        doesn't get cut off by a proxy's idle timeout.
+      </p>
+    </div>
+    <div class="feature">
+      <h3>Remembers your conversations</h3>
+      <p>
+        Follow-up requests go back to the machine that already has your
+        conversation loaded, so multi-turn work stays fast. For apps that
+        keep state on the server, the router routes follow-ups to exactly the
+        right machine — or says so honestly instead of losing your
+        conversation.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" id="share">
+  <h2>Share the pool, keep your priorities</h2>
+  <p class="section-lede">
+    Join a friend's instance and their idle rig absorbs your burst. Put your
+    own machine in the pool and theirs does the same for you. The rules are
+    simple:
+  </p>
+  <ul class="plain-list">
+    <li>Your requests get priority on your own hardware, always.</li>
+    <li>You donate idle capacity — when you need your machine back, it's back.</li>
+    <li>Sharing is per-server: everyone, specific people, or just you.</li>
+    <li>Sensitive work? Generate a privacy-mode key that never leaves your own servers.</li>
+    <li>Opt-in leaderboards show who's contributing, if your instance wants that.</li>
+  </ul>
+  <p>
+    Separate accounts keep keys, servers, and analytics apart. Signups are
+    invite-gated — an instance is a private club, not an open relay.
+  </p>
+</section>
+
+<section class="wrap section" id="private">
+  <h2>Gaming rigs behind NAT join in seconds</h2>
+  <p class="section-lede">
+    Most self-hosted boxes live behind a home firewall, and the usual
+    answers — port forwarding, VPNs, tunnel services — are all annoying or
+    insecure. buncha.ai ships a tiny tunnel agent:
+  </p>
+  <ul class="plain-list">
+    <li>One Docker command, generated by the admin panel, copy-pasted on the server.</li>
+    <li>The agent dials <em>out</em> over TLS. No open ports, no public IP, no VPN.</li>
+    <li>The engine is never publicly reachable; traffic only flows down the tunnel.</li>
+    <li>Per-server tokens, revocable instantly. Server reboots are just reconnects.</li>
+  </ul>
+  <p>
+    Publicly reachable servers (a VPS, say) skip the agent entirely — the
+    router dials them directly.
+  </p>
+</section>
+
+<section class="wrap section" id="ops">
+  <h2>Boring to operate, on purpose</h2>
+  <div class="two-col">
+    <div>
+      <ul class="plain-list">
+        <li>Python, FastAPI, SQLite. One process, one database file.</li>
+        <li>Docker Compose, or run it directly with <code>uv</code>.</li>
+        <li>Caddy, nginx, or Coolify's Traefik in front for TLS — or let it provision Let's Encrypt itself.</li>
+        <li>Admin panel for keys, servers, and analytics; a REST API so an AI agent can configure the whole thing for you.</li>
+      </ul>
+    </div>
+    <div>
+      <ul class="plain-list">
+        <li>Nothing logged but request metadata you choose to keep. No message contents, no telemetry, ever.</li>
+        <li>Works with anything OpenAI-compatible; I've tested it against DeepSeek as an upstream provider.</li>
+        <li>Experimental Anthropic-compatible API (not thoroughly tested yet).</li>
+        <li>Developed in Australia, in public, on GitHub.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" id="faq">
+  <h2>FAQ</h2>
+  <details>
+    <summary>Is this secure?</summary>
+    <p>
+      Yes. Nothing is logged, no telemetry is sent, and it's entirely
+      self-hosted. The default public deployment puts Caddy in front for SSL,
+      and tunnel agents connect out over the same TLS — so private servers
+      don't need open firewall ports or a VPN.
+    </p>
+  </details>
+  <details>
+    <summary>Do I need a VPN?</summary>
+    <p>
+      No. The tunnel agent connects servers without opening a firewall port
+      for each one, which makes it easy for friends to share an instance.
+      That said, I'd still rather run any service behind a VPN than expose it
+      to the whole internet, VPN or not.
+    </p>
+  </details>
+  <details>
+    <summary>Can I connect cloud providers?</summary>
+    <p>
+      You can. I've tested connecting to DeepSeek as a provider, and it
+      should work with any OpenAI- or Anthropic-compatible provider. A cloud
+      endpoint is just another server in the pool — though do check the
+      pricing before letting friends burst onto it.
+    </p>
+  </details>
+  <details>
+    <summary>Does it translate OpenAI to Anthropic, or vice versa?</summary>
+    <p>
+      Not yet. A request in one API standard can only go to engines that
+      speak that standard. The upstream layer is abstracted, so translation
+      adapters are possible later.
+    </p>
+  </details>
+  <details>
+    <summary>What if my friends and I want to run our own instances?</summary>
+    <p>
+      I'm looking at a peering feature: instances connect to each other, each
+      stays administered by its owner, but you get the sharing benefits of a
+      single pool.
+    </p>
+  </details>
+  <details>
+    <summary>My app isn't working with it</summary>
+    <p>
+      Search the <a href="https://github.com/boristsr/buncha.ai/issues">GitHub
+      issues</a> for similar problems. If you can't find anything, open an
+      issue — the router speaks the OpenAI error format, so the error your
+      app shows is usually the real story.
+    </p>
+  </details>
+</section>
+
+<section class="wrap section cta">
+  <h2>Share your AI.</h2>
+  <p>Self-hosted inference is good enough now. The only thing missing was a way to use it all together.</p>
+  <a class="btn btn-primary" href="https://github.com/boristsr/buncha.ai">github.com/boristsr/buncha.ai</a>
+  <p class="cta-note">Spread the word. For money I'm looking at GitHub sponsors; hardware and cloud credits are welcome too.</p>
+</section>
+
+</main>
+
+<footer class="wrap footer">
+  <p>buncha.ai — developed in Australia. <a href="https://github.com/boristsr/buncha.ai">Source on GitHub</a>.</p>
+</footer>
+
+</body>
+</html>
