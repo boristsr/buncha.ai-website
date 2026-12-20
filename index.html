@@ -52,7 +52,7 @@ client = OpenAI(base_url=<span class="s">"https://ai.example.org/v1"</span>, api
 
 <span class="c"># virtual models are prefixed with the owner's username</span>
 resp = client.chat.completions.create(
-    model=<span class="s">"user1/qwen4-32b"</span>,
+    model=<span class="s">"user1/qwen4"</span>,
     messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"hello"</span>}],
 )</code></pre>
   </div>
