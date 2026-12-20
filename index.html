@@ -48,7 +48,7 @@
   <div class="term" role="img" aria-label="Terminal example: pointing an OpenAI client at a buncha.ai instance">
     <div class="term-bar"><span></span><span></span><span></span></div>
     <pre><code><span class="c"># any OpenAI SDK works</span>
-client = OpenAI(base_url=<span class="s">"https://ai.example.org/v1"</span>, api_key=***<span class="s">"bk_..."</span>)
+client = OpenAI(base_url=<span class="s">"https://example.buncha.ai/v1"</span>, api_key=***<span class="s">"bk_..."</span>)
 
 <span class="c"># virtual models are prefixed with the owner's username</span>
 resp = client.chat.completions.create(
