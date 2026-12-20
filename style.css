@@ -449,18 +449,6 @@ details p {
   color: var(--text-faint);
 }
 
-/* Australian flag inline badge */
-.au { white-space: nowrap; }
-.flag-au {
-  display: inline-block;
-  width: 1.5em;
-  height: 0.75em;
-  vertical-align: -0.08em;
-  margin-left: 0.35em;
-  border-radius: 2px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
-}
-
 /* ---------- responsive ---------- */
 
 @media (max-width: 720px) {
