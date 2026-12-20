@@ -4,13 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>buncha.ai — self-hosted AI router</title>
-<meta name="description" content="Pool the inference servers you own with friends and colleagues behind one OpenAI-compatible endpoint. Self-hosted, no telemetry, built for the hardware you already have.">
+<meta name="description" content="Pool the inference servers you own with friends and colleagues behind one OpenAI-compatible endpoint. Self-hosted, no message contents logged, built for the hardware you already have.">
 <meta property="og:title" content="buncha.ai — self-hosted AI router">
-<meta property="og:description" content="One endpoint for every inference server your group owns. Self-hosted, no telemetry.">
+<meta property="og:description" content="One endpoint for every inference server your group owns. Self-hosted, no message contents logged.">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,6 +21,7 @@
       <a href="#why">Why</a>
       <a href="#agents">Agents</a>
       <a href="#pool">The pool</a>
+      <a href="#teams">Teams</a>
       <a href="#private">Private servers</a>
       <a href="#faq">FAQ</a>
       <a class="btn btn-small" href="https://github.com/boristsr/buncha.ai">GitHub</a>
@@ -32,14 +32,14 @@
 <main>
 
 <section class="hero wrap">
-  <p class="kicker">self-hosted &middot; no telemetry &middot; nothing logged</p>
+  <p class="kicker">self-hosted &middot; no message contents logged &middot; no telemetry</p>
   <h1>One endpoint for every AI server your group owns.</h1>
   <p class="lede">
     buncha.ai sits in front of the inference servers you and your friends run —
-    the gaming rig, the workstation, the little VPS — and presents them as a
-    single OpenAI-compatible API. Point your apps at it once. It routes to
-    whatever machine has the model warm, and when everyone's agents fire at
-    once, the pool absorbs the burst.
+    the garage server, the cloud GPU instance, the workstation — and presents
+    them as a single OpenAI-compatible API. Point your apps at it once. It
+    routes to whatever machine has the model warm, and when everyone's agents
+    fire at once, the pool absorbs the burst.
   </p>
   <div class="hero-actions">
     <a class="btn btn-primary" href="https://github.com/boristsr/buncha.ai">Read the code</a>
@@ -50,9 +50,9 @@
     <pre><code><span class="c"># any OpenAI SDK works</span>
 client = OpenAI(base_url=<span class="s">"https://ai.example.org/v1"</span>, api_key=***<span class="s">"bk_..."</span>)
 
-<span class="c"># 'qwen3' is a virtual model: several machines, one name</span>
+<span class="c"># virtual models are prefixed with the owner's username</span>
 resp = client.chat.completions.create(
-    model=<span class="s">"qwen3"</span>,
+    model=<span class="s">"user1/qwen3-32b"</span>,
     messages=[{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: <span class="s">"hello"</span>}],
 )</code></pre>
   </div>
@@ -90,7 +90,7 @@ resp = client.chat.completions.create(
     the responses:
   </p>
   <figure class="video-figure">
-    <video controls preload="metadata" poster="assets/poster-thrashing.png" width="1280" height="720">
+    <video data-autoplay controls loop muted playsinline preload="metadata" poster="assets/poster-thrashing.png" width="1280" height="720">
       <source src="assets/llm-switching.mp4" type="video/mp4">
       Your browser can't play this video.
     </video>
@@ -127,10 +127,11 @@ resp = client.chat.completions.create(
     <div class="feature">
       <h3>Virtual models</h3>
       <p>
-        Pool several machines under one name — <code>any</code>,
-        <code>best</code>, <code>fastest</code>, or your own profiles — and
-        each request goes to whichever member of the pool can serve it. Swap
-        hardware without touching a single client config.
+        Pool several machines under one name, prefixed with the owner's
+        username — <code>user1/qwen3</code> might be three boxes from three
+        people, or a group profile like <code>team/fast</code>. Each request
+        goes to whichever member of the pool can serve it. Swap hardware
+        without touching a single client config.
       </p>
     </div>
     <div class="feature">
@@ -152,7 +153,7 @@ resp = client.chat.completions.create(
       </p>
     </div>
     <div class="feature">
-      <h3>Remembers your conversations</h3>
+      <h3>Remembers what served you</h3>
       <p>
         Follow-up requests go back to the machine that already has your
         conversation loaded, so multi-turn work stays fast. For apps that
@@ -184,6 +185,26 @@ resp = client.chat.completions.create(
   </p>
 </section>
 
+<section class="wrap section" id="teams">
+  <h2>Bigger pools than your friend group</h2>
+  <p class="section-lede">
+    The same idea scales up. A studio with a rack of GPUs, a lab with
+    departmental servers, a company whose teams each bought their own
+    hardware — buncha.ai turns that sprawl into one endpoint with sane
+    accounting. Whose machine served which request, what it cost, who gets
+    priority when the queue fills: all visible, all configurable per user and
+    per key.
+  </p>
+  <p>
+    And it runs entirely inside your network if you'd rather it never touch
+    the internet. A LAN-only instance is a supported deployment — nothing
+    requires a public address. Going public is also supported and unlocks the
+    sharing features: friends and colleagues connecting their rigs from
+    anywhere, tunnel agents dialing home, and leaderboards if your group
+    wants them.
+  </p>
+</section>
+
 <section class="wrap section" id="private">
   <h2>Gaming rigs behind NAT join in seconds</h2>
   <p class="section-lede">
@@ -198,8 +219,8 @@ resp = client.chat.completions.create(
     <li>Per-server tokens, revocable instantly. Server reboots are just reconnects.</li>
   </ul>
   <p>
-    Publicly reachable servers (a VPS, say) skip the agent entirely — the
-    router dials them directly.
+    Publicly reachable servers skip the agent entirely — a VPS, or a machine
+    on the same LAN as the router. The router dials those directly.
   </p>
 </section>
 
@@ -216,7 +237,7 @@ resp = client.chat.completions.create(
     </div>
     <div>
       <ul class="plain-list">
-        <li>Nothing logged but request metadata you choose to keep. No message contents, no telemetry, ever.</li>
+        <li>No message contents are ever logged — not prompts, not responses. No telemetry, ever. Usage analytics (request counts, tokens, timings) are kept so the instance owner can see what the pool is doing.</li>
         <li>Works with anything OpenAI-compatible; I've tested it against DeepSeek as an upstream provider.</li>
         <li>Experimental Anthropic-compatible API (not thoroughly tested yet).</li>
         <li>Developed in Australia, in public, on GitHub.</li>
@@ -230,10 +251,12 @@ resp = client.chat.completions.create(
   <details>
     <summary>Is this secure?</summary>
     <p>
-      Yes. Nothing is logged, no telemetry is sent, and it's entirely
-      self-hosted. The default public deployment puts Caddy in front for SSL,
-      and tunnel agents connect out over the same TLS — so private servers
-      don't need open firewall ports or a VPN.
+      Yes. No message contents are logged — not prompts, not responses — and
+      no telemetry is sent. The instance keeps usage analytics (counts,
+      tokens, timings) so the owner can see what the pool is doing. It's
+      entirely self-hosted, and the default public deployment puts Caddy in
+      front for SSL, with tunnel agents connecting out over the same TLS — so
+      private servers don't need open firewall ports or a VPN.
     </p>
   </details>
   <details>
@@ -291,8 +314,9 @@ resp = client.chat.completions.create(
 </main>
 
 <footer class="wrap footer">
-  <p>buncha.ai — developed in Australia. <a href="https://github.com/boristsr/buncha.ai">Source on GitHub</a>.</p>
+  <p>buncha.ai — developed in Australia. <a href="https://github.com/boristsr/buncha.ai">Source on GitHub</a>. Type: <a href="https://allo.joshpuckett.me/">Allo</a>.</p>
 </footer>
 
+<script src="site.js"></script>
 </body>
 </html>
