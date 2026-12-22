@@ -98,7 +98,8 @@ code {
   letter-spacing: -0.5px;
   font-variation-settings: "wght" 700, "ROND" 60;
 }
-.logo:hover { text-decoration: none; }
+/* hover: brand text takes the accent color, like the project's own header */
+.logo:hover { color: var(--accent); text-decoration: none; }
 .logo .tld {
   background: linear-gradient(120deg, var(--accent), var(--accent-hot));
   -webkit-background-clip: text;
