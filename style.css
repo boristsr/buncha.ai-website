@@ -20,6 +20,7 @@
   --accent: #f0883e;       /* warm amber */
   --accent-hot: #ffb86c;
   --accent-dim: #bd5f16;
+  --blue: #3b82f6;         /* logo hover, blue like the project's header */
   --cyan: #7ee8fa;
   --green: #3fb950;
   --red: #f97583;
@@ -98,8 +99,8 @@ code {
   letter-spacing: -0.5px;
   font-variation-settings: "wght" 700, "ROND" 60;
 }
-/* hover: brand text takes the accent color, like the project's own header */
-.logo:hover { color: var(--accent); text-decoration: none; }
+/* hover: the white brand text goes blue, like the project's own header */
+.logo:hover { color: var(--blue); text-decoration: none; }
 .logo .tld {
   background: linear-gradient(120deg, var(--accent), var(--accent-hot));
   -webkit-background-clip: text;
