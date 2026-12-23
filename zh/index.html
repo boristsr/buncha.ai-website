@@ -75,9 +75,10 @@ resp = client.chat.completions.create(
     llama.cpp、Strata、vLLM、LM Studio、oMLX：这些引擎能在人们已有的机器上运行真正不错的模型。它们做不到的是协同工作。每个引擎都是独立的接入点，模型随机器重启而来来去去，一旦不止一个智能体想要同一台服务器，单槽服务器立刻顶不住。
   </p>
   <p>
-    buncha.ai 就是缺失的那一层。一个路由器，而不是推理引擎：一个异步 Python
-    进程加一个 SQLite 文件。没有集群，没有 Kubernetes，没有 GPU
-    调度服务。它能跑在任何你会跑轻量 Docker 容器的地方，而引擎就留在它们原来的地方。
+    buncha.ai 就是缺失的那一层，它让你的引擎协同工作。它是一个路由器，
+    而不是推理引擎：它不运行模型，只把请求路由到你已有的引擎。只需要一个
+    异步 Python 进程加一个 SQLite 文件。没有集群，没有 Kubernetes，没有
+    GPU 调度服务。它能跑在任何你会跑轻量 Docker 容器的地方，而你的引擎就留在它们原来的地方。
   </p>
 </section>
 

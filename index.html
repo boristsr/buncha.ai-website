@@ -76,10 +76,12 @@ resp = client.chat.completions.create(
     agent wants it.
   </p>
   <p>
-    buncha.ai is the missing layer. A router, not an inference engine: one
-    async Python process and a SQLite file. No cluster, no Kubernetes, no
-    GPU scheduling service. It runs anywhere you'd run a lightweight Docker
-    container, and the engines stay exactly where they are.
+    buncha.ai is the missing layer that makes your engines work together.
+    It's a router, not an inference engine: it runs no models, only
+    routing requests to your existing engines. Just one async Python
+    process and a SQLite file. No cluster, no Kubernetes, no GPU
+    scheduling service. It runs anywhere you'd run a lightweight Docker
+    container, and your engines stay exactly where they are.
   </p>
 </section>
 
