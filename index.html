@@ -120,20 +120,12 @@ resp = client.chat.completions.create(
   <h2>Routing that knows your fleet</h2>
   <div class="features">
     <div class="feature">
-      <h3>Warm beats cold</h3>
+      <h3>Goes where the model already is</h3>
       <p>
-        Engines unload idle models, and reloading a big one can take over a
-        minute. The router knows which models are actually loaded and prefers
-        a warm machine; when only a cold one exists it tells your app to wait
-        a moment instead of letting it hang or time out.
-      </p>
-    </div>
-    <div class="feature">
-      <h3>Measured, not assumed</h3>
-      <p>
-        Every server is scored on what it has actually done: how fast it
-        generates, how quickly it starts answering, how much headroom it has.
-        A machine that handles a burst well earns more traffic.
+        Reloading a big model can take over a minute. The router knows which
+        models are actually loaded and sends your request to a machine that
+        already has it. If no available machine has it loaded, it tells your
+        app to wait a moment instead of letting it hang or time out.
       </p>
     </div>
     <div class="feature">
@@ -177,6 +169,14 @@ resp = client.chat.completions.create(
         keep state on the server, the router routes follow-ups to exactly the
         right machine, or says so honestly instead of losing your
         conversation.
+      </p>
+    </div>
+    <div class="feature">
+      <h3>Routes by real performance</h3>
+      <p>
+        Every server is scored on what it has actually done: how fast it
+        generates, how quickly it starts answering, how much headroom it has.
+        A machine that handles a burst well earns more traffic.
       </p>
     </div>
   </div>
@@ -243,7 +243,7 @@ resp = client.chat.completions.create(
 </section>
 
 <section class="wrap section" id="ops">
-  <h2>Boring to operate, on purpose</h2>
+  <h2>Easy to operate, ready for agents</h2>
   <div class="two-col">
     <div>
       <ul class="plain-list">
