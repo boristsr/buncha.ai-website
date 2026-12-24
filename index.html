@@ -274,13 +274,19 @@ resp = client.chat.completions.create(
     <li>
       <h3>Run the router</h3>
       <p>Docker Compose is the recommended path; the main deployment runs under Coolify. Standalone TLS with Let's Encrypt is a compose profile away.</p>
-      <div class="term" role="img" aria-label="Terminal: clone and start with docker compose">
+      <div class="term" role="img" aria-label="Terminal: generate secrets and start the router with docker run">
         <div class="term-bar"><span></span><span></span><span></span></div>
-        <pre><code><span class="c"># clone, then</span>
-git clone https://github.com/boristsr/buncha.ai
-cd buncha.ai
-docker compose up -d</code></pre>
+        <pre><code>cat &gt; buncha.env &lt;&lt;EOF<span class="c">                                  # run once — re-running breaks stored keys</span>
+BUNCHA_AI_SESSION_SECRET=$(openssl rand -hex 32)
+BUNCHA_AI_ENGINE_SECRET=$(openssl rand -hex 32)
+EOF
+chmod 600 buncha.env
+docker volume create buncha-ai-data
+docker run -d --name buncha-ai --restart unless-stopped \
+  -p 8000:8000 -v buncha-ai-data:/data --env-file buncha.env \
+  ghcr.io/boristsr/buncha-ai:latest</code></pre>
       </div>
+      <p>More deployment options <a href="https://github.com/boristsr/buncha.ai#quick-start">here</a>.</p>
     </li>
     <li>
       <h3>Add your inference servers</h3>

@@ -231,13 +231,19 @@ resp = client.chat.completions.create(
     <li>
       <h3>运行路由器</h3>
       <p>Docker Compose 是推荐的方式；主部署运行在 Coolify 之下。独立的 Let's Encrypt TLS 只需一个 compose profile。</p>
-      <div class="term" role="img" aria-label="终端：克隆并用 docker compose 启动">
+      <div class="term" role="img" aria-label="终端：生成密钥并用 docker run 启动路由器">
         <div class="term-bar"><span></span><span></span><span></span></div>
-        <pre><code><span class="c"># clone, then</span>
-git clone https://github.com/boristsr/buncha.ai
-cd buncha.ai
-docker compose up -d</code></pre>
+        <pre><code>cat &gt; buncha.env &lt;&lt;EOF<span class="c">                                  # run once — re-running breaks stored keys</span>
+BUNCHA_AI_SESSION_SECRET=$(openssl rand -hex 32)
+BUNCHA_AI_ENGINE_SECRET=$(openssl rand -hex 32)
+EOF
+chmod 600 buncha.env
+docker volume create buncha-ai-data
+docker run -d --name buncha-ai --restart unless-stopped \
+  -p 8000:8000 -v buncha-ai-data:/data --env-file buncha.env \
+  ghcr.io/boristsr/buncha-ai:latest</code></pre>
       </div>
+      <p>更多部署方式见<a href="https://github.com/boristsr/buncha.ai#quick-start">这里</a>。</p>
     </li>
     <li>
       <h3>添加你的推理服务器</h3>
