@@ -273,10 +273,10 @@ resp = client.chat.completions.create(
   <ol class="steps">
     <li>
       <h3>Run the router</h3>
-      <p>Docker Compose is the recommended path; the main deployment runs under Coolify. Standalone TLS with Let's Encrypt is a compose profile away.</p>
+      <p>A single Docker container is the fastest way up. It generates its own secrets and keeps data in a named volume.</p>
       <div class="term" role="img" aria-label="Terminal: generate secrets and start the router with docker run">
         <div class="term-bar"><span></span><span></span><span></span></div>
-        <pre><code>cat &gt; buncha.env &lt;&lt;EOF<span class="c">                                  # run once — re-running breaks stored keys</span>
+        <pre><code>cat &gt; buncha.env &lt;&lt;EOF
 BUNCHA_AI_SESSION_SECRET=$(openssl rand -hex 32)
 BUNCHA_AI_ENGINE_SECRET=$(openssl rand -hex 32)
 EOF

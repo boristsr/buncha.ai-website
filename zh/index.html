@@ -230,10 +230,10 @@ resp = client.chat.completions.create(
   <ol class="steps">
     <li>
       <h3>运行路由器</h3>
-      <p>Docker Compose 是推荐的方式；主部署运行在 Coolify 之下。独立的 Let's Encrypt TLS 只需一个 compose profile。</p>
+      <p>一个 Docker 容器就能最快跑起来。它会自动生成密钥，并把数据保存在一个命名卷里。</p>
       <div class="term" role="img" aria-label="终端：生成密钥并用 docker run 启动路由器">
         <div class="term-bar"><span></span><span></span><span></span></div>
-        <pre><code>cat &gt; buncha.env &lt;&lt;EOF<span class="c">                                  # run once — re-running breaks stored keys</span>
+        <pre><code>cat &gt; buncha.env &lt;&lt;EOF
 BUNCHA_AI_SESSION_SECRET=$(openssl rand -hex 32)
 BUNCHA_AI_ENGINE_SECRET=$(openssl rand -hex 32)
 EOF
