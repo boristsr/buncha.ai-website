@@ -234,7 +234,8 @@ resp = client.chat.completions.create(
   </ul>
   <p>
     Directly reachable servers skip the tunnel agent entirely: a VPS, or a machine
-    on the same LAN as the router. The router dials those directly.
+    on the same LAN as the router. The router dials those directly. You can use a
+    VPN such as Tailscale instead if preferred.
   </p>
 </section>
 
@@ -330,6 +331,24 @@ docker compose up -d</code></pre>
       for each one, which makes it easy for friends to share an instance.
       That said, I'd still rather run any service behind a VPN than expose it
       to the whole internet, VPN or not.
+    </p>
+  </details>
+  <details>
+    <summary>Can I use Tailscale instead of the tunnel agent?</summary>
+    <p>
+      Yes. If you already run a VPN such as Tailscale, you can skip the tunnel
+      agent entirely. Put the router and your inference servers on the same
+      Tailscale network, register each server by its Tailscale address, and the
+      router will dial it directly, just like a machine on your LAN. The engine
+      is still never publicly reachable, and nothing opens a port on your
+      firewall.
+    </p>
+    <p>
+      The tunnel agent stays the default because it needs nothing but the one
+      Docker command, and it's the easiest way for friends to join a pool
+      without touching their network. If you already run Tailscale, though,
+      use it. Both get you the same thing: a private server that never
+      touches the public internet.
     </p>
   </details>
   <details>
