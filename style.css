@@ -195,9 +195,20 @@ h1 {
   font-size: 14px;
   color: var(--text-dim);
   max-width: 640px;
-  margin-bottom: 44px;
+  margin-bottom: 18px;
 }
 .hero-proof strong { color: var(--accent-hot); font-weight: 600; }
+.hero-video {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #000;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+  margin-bottom: 44px;
+}
 
 .term {
   background: var(--bg-deep);
