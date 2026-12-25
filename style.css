@@ -181,7 +181,23 @@ h1 {
   margin-bottom: 28px;
 }
 
-.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 44px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.hero-sub {
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--text);
+  font-weight: 600;
+  max-width: 640px;
+  margin-bottom: 16px;
+}
+.hero-proof {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--text-dim);
+  max-width: 640px;
+  margin-bottom: 44px;
+}
+.hero-proof strong { color: var(--accent-hot); font-weight: 600; }
 
 .term {
   background: var(--bg-deep);
