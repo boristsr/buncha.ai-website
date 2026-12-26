@@ -301,8 +301,8 @@ docker run -d --name buncha-ai --restart unless-stopped \
       <p>Directly reachable servers (a VPS, or a machine on the router's LAN): just register their URL. Servers behind NAT or a firewall: the admin panel generates a single Docker command for the tunnel agent, with a per-server revocable token baked in.</p>
     </li>
     <li>
-      <h3>Create a key, define a virtual model</h3>
-      <p>Issue an API key, then pool machines under a name like <code>user1/qwen4</code>. Requests go to whichever member of the pool can serve them.</p>
+      <h3>Create a key</h3>
+      <p>Generate an API key, that's all: every server you registered is reachable through it. Virtual models are optional, for pooling machines under one name like <code>user1/qwen4</code>.</p>
     </li>
     <li>
       <h3>Point your apps at it</h3>
