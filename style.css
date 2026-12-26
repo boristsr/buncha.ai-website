@@ -195,9 +195,7 @@ h1 {
   margin: 0 0 28px;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, auto);
-  justify-content: start;
-  column-gap: 48px;
+  grid-template-columns: 1fr;
   row-gap: 10px;
   font-size: 16px;
   line-height: 1.5;
@@ -582,7 +580,6 @@ img.flag {
   .features { grid-template-columns: 1fr; }
   .two-col { grid-template-columns: 1fr; }
   .hero { padding-top: 60px; }
-  .hero-points { grid-template-columns: 1fr; }
 }
 
 /* ---------- Simplified Chinese (zh-Hans) + language switcher ---------- */
