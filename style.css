@@ -529,6 +529,7 @@ img.flag {
   counter-increment: step;
   position: relative;
   padding-left: 52px;
+  min-width: 0; /* let the pre scroll internally instead of stretching the grid item */
 }
 .steps > li::before {
   content: counter(step);
