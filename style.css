@@ -190,6 +190,26 @@ h1 {
   max-width: 640px;
   margin-bottom: 16px;
 }
+.hero-points {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: start;
+  column-gap: 48px;
+  row-gap: 10px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.hero-points li { position: relative; padding-left: 20px; }
+.hero-points li::before {
+  content: "\25B8";
+  position: absolute;
+  left: 0;
+  color: var(--accent-hot);
+}
 .hero-proof {
   font-family: var(--mono);
   font-size: 14px;
@@ -562,6 +582,7 @@ img.flag {
   .features { grid-template-columns: 1fr; }
   .two-col { grid-template-columns: 1fr; }
   .hero { padding-top: 60px; }
+  .hero-points { grid-template-columns: 1fr; }
 }
 
 /* ---------- Simplified Chinese (zh-Hans) + language switcher ---------- */
