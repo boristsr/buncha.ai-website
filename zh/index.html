@@ -48,13 +48,22 @@
 
 <section class="hero wrap">
   <p class="kicker">开源 &middot; 自托管 &middot; 不记录消息内容 &middot; 无遥测</p>
-  <h1>分享你的 AI。</h1>
-  <p class="hero-sub">
-    buncha.ai 是一个自托管路由器，把你和团队拥有的每一台推理服务器置于一个 OpenAI 兼容的接入点之后，应用指向它即可。
-  </p>
-  <p class="lede">
-    把车库服务器、云端 GPU、游戏主机，与同事、朋友、家人的服务器汇成资源池，每个人的突发请求都能获得额外算力。你的硬件仍归你所有：你的请求在自己的机器上始终优先，你只捐出闲置算力。
-  </p>
+  <h1>buncha.ai</h1>
+  <ul class="hero-points">
+    <li>开源 AI 路由器</li>
+    <li>专为本地托管的 AI 设计</li>
+    <li>任何推理引擎：llama.cpp、oMLX、Strata、Basalt</li>
+    <li>API 兼容：OpenAI 与 Anthropic</li>
+    <li>支持文本、图片、音频、决策模型</li>
+    <li>多用户：与朋友汇集并共享服务器和模型</li>
+    <li>虚拟模型：把模型和服务器汇在一个名字下，请求自动发往可用的服务器</li>
+    <li>强大的 Web 界面：配置一切、用量分析、排行榜等</li>
+    <li>用户管理：注册控制、邀请码、管理员审批</li>
+    <li>让智能体来配置：一个 REST API 和 MCP 服务器</li>
+    <li>单并发服务器上的多智能体工作流，最高快 6 倍</li>
+    <li>所有者优先：你的服务器先服务你，你只共享闲置算力</li>
+    <li>密钥优先级：后台任务不会饿死你的智能体或聊天机器人</li>
+  </ul>
   <div class="hero-actions">
     <a class="btn btn-primary" href="https://github.com/boristsr/buncha.ai">阅读代码</a>
     <a class="btn" href="#agents">眼见为实</a>
@@ -256,8 +265,8 @@ docker run -d --name buncha-ai --restart unless-stopped \
       <p>可直接到达的服务器（一台 VPS，或在路由器局域网里的机器）：直接注册它们的 URL。NAT 或防火墙后面的服务器：管理面板会为隧道代理生成一条 Docker 命令，里面内置了一个可按服务器撤销的令牌。</p>
     </li>
     <li>
-      <h3>创建密钥，定义虚拟模型</h3>
-      <p>签发一个 API 密钥，然后把机器汇到一个像 <code>user1/qwen4</code> 的名字下。请求会发给池中能服务它们的成员。</p>
+      <h3>创建密钥</h3>
+      <p>生成一个 API 密钥就够了：你注册的每台服务器都能通过它接入。虚拟模型是可选的，用于把机器汇到一个像 <code>user1/qwen4</code> 的名字下。</p>
     </li>
     <li>
       <h3>把你的应用指向它</h3>
